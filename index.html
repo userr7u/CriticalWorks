@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Critical Works — مساحة لعرض الأعمال والمشاريع الرقمية.">
+  <title>Critical Works — Portfolio</title>
+  <style>
+    :root{
+      --black:#111111;
+      --black-soft:#171717;
+      --dark:#202020;
+      --gray:#303030;
+      --gray-mid:#555555;
+      --gray-light:#a3a3a3;
+      --white:#f5f5f5;
+      --muted:#b7b7b7;
+      --line:rgba(255,255,255,.12);
+      --radius:20px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{
+      font-family:Arial,"Segoe UI",Tahoma,sans-serif;
+      color:var(--white);background:var(--black);
+      line-height:1.7;overflow-x:hidden;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+      background:radial-gradient(ellipse at 15% 10%,#ffffff0b,transparent 38%),
+                 radial-gradient(ellipse at 85% 65%,#ffffff08,transparent 35%),
+                 linear-gradient(145deg,#111,#191919 55%,#101010);
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1160px,90%);margin-inline:auto}
+    .navbar{position:fixed;top:14px;left:0;right:0;z-index:50}
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+      padding:12px 20px;border:1px solid var(--line);border-radius:16px;
+      background:#151515d9;backdrop-filter:blur(16px);
+      box-shadow:0 12px 35px #0005;
+    }
+    .logo{font-size:1.05rem;font-weight:900;letter-spacing:1.5px;direction:ltr;white-space:nowrap}
+    .logo span{color:#888}
+    .nav-links{display:flex;align-items:center;gap:28px;color:#c7c7c7;font-size:.9rem}
+    .nav-links a{transition:color .25s}
+    .nav-links a:hover{color:#fff}
+    .nav-cta{border:1px solid #777;padding:8px 15px;border-radius:10px;font-size:.85rem;transition:.25s}
+    .nav-cta:hover{background:#eee;color:#111}
+    .menu-toggle{display:none;color:white;background:none;border:0;font-size:1.5rem;cursor:pointer}
+    .hero{min-height:100svh;display:flex;align-items:center;padding:145px 0 90px;position:relative}
+    .hero-content{max-width:850px}
+    .overline{display:inline-flex;align-items:center;gap:10px;color:#c2c2c2;font-size:.78rem;letter-spacing:2px;margin-bottom:25px;direction:ltr}
+    .overline:before{content:"";width:30px;height:1px;background:#aaa}
+    h1{font-size:clamp(3.2rem,9vw,7.6rem);line-height:.98;letter-spacing:-4px;font-weight:900;direction:ltr;text-align:right}
+    h1 .outline{color:transparent;-webkit-text-stroke:1px #aaa}
+    .hero-desc{max-width:560px;color:var(--muted);font-size:1rem;margin:28px 0 30px;line-height:2}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:10px;border:1px solid #777;transition:.25s;font-weight:700}
+    .button.primary{background:#eee;color:#111;border-color:#eee}
+    .button:hover{transform:translateY(-3px);background:#fff;color:#111;border-color:#fff}
+    .hero-mark{position:absolute;left:8%;bottom:15%;width:clamp(110px,18vw,220px);aspect-ratio:1;border:1px solid #ffffff1c;border-radius:50%;display:grid;place-items:center;color:#777;font-size:4rem;font-weight:200;animation:spin 28s linear infinite}
+    .hero-mark:before,.hero-mark:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;inset:15%}
+    .hero-mark:after{inset:30%}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    section{padding:100px 0}
+    .section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+    .section-label{font-size:.72rem;letter-spacing:3px;color:#999;direction:ltr;text-align:right}
+    h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.2;margin-top:8px}
+    .section-note{color:#999;max-width:330px;font-size:.9rem}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+    .filter{border:1px solid var(--line);background:#1c1c1c;color:#bbb;padding:7px 16px;border-radius:8px;cursor:pointer;transition:.2s}
+    .filter.active,.filter:hover{background:#eee;color:#111;border-color:#eee}
+    .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .project{
+      background:linear-gradient(145deg,#242424,#191919);border:1px solid var(--line);
+      border-radius:var(--radius);overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;
+    }
+    .project:hover{transform:translateY(-7px);border-color:#888;box-shadow:0 20px 45px #0007}
+    .project-visual{height:220px;position:relative;overflow:hidden;display:grid;place-items:center;background:#292929}
+    .project-visual:before{content:"";position:absolute;width:65%;aspect-ratio:1;border:1px solid #ffffff25;border-radius:50%;transition:transform .5s}
+    .project:hover .project-visual:before{transform:scale(1.35)}
+    .project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff0,#fff1)}
+    .visual-word{font-size:clamp(2rem,5vw,3.6rem);font-weight:900;letter-spacing:-3px;color:#eee;z-index:1;direction:ltr}
+    .visual-index{position:absolute;top:14px;left:16px;color:#aaa;font-size:.75rem;direction:ltr;z-index:2}
+    .v2{background:#343434}.v3{background:#202020}.v4{background:#3a3a3a}.v5{background:#292929}.v6{background:#181818}
+    .project-info{padding:20px}
+    .project-meta{display:flex;justify-content:space-between;gap:10px;color:#999;font-size:.75rem;direction:ltr}
+    .project h3{font-size:1.15rem;margin:11px 0 5px}
+    .project p{color:#aaa;font-size:.87rem;line-height:1.9;min-height:52px}
+    .project-link{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;color:#ddd}
+    .project-link span:last-child{font-size:1.2rem;transition:transform .2s}
+    .project:hover .project-link span:last-child{transform:translateX(-5px)}
+    .about-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+    .about-copy h3{font-size:1.7rem;margin-bottom:15px}
+    .about-copy p{color:#aaa;line-height:2.1}
+    .about-panel{border:1px solid var(--line);border-radius:var(--radius);padding:25px;background:#1b1b1b}
+    .about-line{display:flex;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid var(--line);color:#aaa}
+    .about-line:last-child{border:0}.about-line strong{color:#eee;font-weight:600}
+    .contact-box{padding:clamp(30px,6vw,65px);border:1px solid #ffffff24;border-radius:24px;background:linear-gradient(130deg,#292929,#171717);text-align:center}
+    .contact-box h2{font-size:clamp(2rem,5vw,3.6rem)}
+    .contact-box p{color:#aaa;margin:12px 0 25px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#888;font-size:.8rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:900px){
+      .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero-mark{left:4%;bottom:9%;opacity:.65}
+      .about-layout{gap:30px}
+    }
+    @media(max-width:640px){
+      .container{width:min(100% - 32px,500px)}
+      .navbar{top:9px}.nav-inner{padding:10px 14px}
+      .menu-toggle{display:block}
+      .nav-links{display:none;position:absolute;top:62px;right:0;left:0;padding:18px;background:#1b1b1b;border:1px solid var(--line);border-radius:13px;flex-direction:column;align-items:stretch;gap:13px}
+      .nav-links.open{display:flex}
+      .nav-cta{display:none}
+      .hero{min-height:88svh;padding:125px 0 75px}
+      h1{font-size:clamp(3rem,16vw,5.3rem);letter-spacing:-2px}
+      .hero-desc{font-size:.92rem;margin:22px 0}
+      .hero-mark{width:90px;left:5%;bottom:5%;font-size:2rem;opacity:.45}
+      section{padding:72px 0}
+      .section-top{display:block}
+      .section-note{margin-top:12px}
+      .project-grid{grid-template-columns:1fr;gap:14px}
+      .project-visual{height:195px}
+      .about-layout{grid-template-columns:1fr;gap:25px}
+      .footer-inner{justify-content:center;text-align:center}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="#home">CRITICAL<span>.</span>WORKS</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a>
+        <a href="#work">الأعمال</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <a class="nav-cta" href="#contact">ابدأ مشروعك ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="overline">INDEPENDENT CREATIVE STUDIO</div>
+          <h1>CRITICAL<br><span class="outline">WORKS.</span></h1>
+          <p class="hero-desc">نصنع تجارب رقمية بهوية واضحة. مساحة لعرض المشاريع والأفكار والأعمال التي تجمع بين الإبداع، الدقة، والبساطة.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">استكشف الأعمال <span>↙</span></a>
+            <a class="button" href="#about">اكتشف Critical Works</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">C</div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><div class="section-label">01 / SELECTED WORK</div><h2>أعمال مختارة</h2></div>
+          <p class="section-note">مجموعة من المشاريع والتجارب. استبدل النماذج هنا بأعمالك وروابطها الفعلية.</p>
+        </div>
+        <div class="filters reveal" aria-label="تصفية المشاريع">
+          <button class="filter active" data-filter="all">الكل</button>
+          <button class="filter" data-filter="web">مواقع</button>
+          <button class="filter" data-filter="app">تطبيقات</button>
+          <button class="filter" data-filter="identity">هوية بصرية</button>
+        </div>
+        <div class="project-grid">
+          <article class="project reveal" data-category="web">
+            <div class="project-visual"><span class="visual-index">PROJECT / 01</span><span class="visual-word">FORM.</span></div>
+            <div class="project-info"><div class="project-meta"><span>WEB DESIGN</span><span>2026</span></div><h3>Form — Digital Space</h3><p>واجهة رقمية بسيطة تركز على المحتوى وسهولة الاستخدام.</p><div class="project-link"><span>عرض المشروع</span><span>↗</span></div></div>
+          </article>
+          <article class="project reveal" data-category="app">
+            <div class="project-visual v2"><span class="visual-index">PROJECT / 02</span><span class="visual-word">MONO.</span></div>
+            <div class="project-info"><div class="project-meta"><span>APPLICATION</span><span>2026</span></div><h3>Mono — Productivity</h3><p>تصور لتطبيق إنتاجية بتجربة منظمة وواضحة.</p><div class="project-link"><span>عرض المشروع</span><span>↗</span></div></div>
+          </article>
+          <article class="project reveal" data-category="identity">
+            <div class="project-visual v3"><span class="visual-index">PROJECT / 03</span><span class="visual-word">NØRTH</span></div>
+            <div class="project-info"><div class="project-meta"><span>VISUAL IDENTITY</span><span>2026</span></div><h3>North — Brand Identity</h3><p>هوية بصرية معاصرة تعتمد على التباين والطباعة الواضحة.</p><div class="project-link"><span>عرض المشروع</span><span>↗</span></div></div>
+          </article>
+          <article class="project reveal" data-category="web">
+            <div class="project-visual v4"><span class="visual-index">PROJECT / 04</span><span class="visual-word">OBJECT.</span></div>
+            <div class="project-info"><div class="project-meta"><span>WEB DEVELOPMENT</span><span>2026</span></div><h3>Object — Online Store</h3><p>متجر إلكتروني بتصميم هادئ وترتيب واضح للمنتجات.</p><div class="project-link"><span>عرض المشروع</span><span>↗</span></div></div>
+          </article>
+          <article class="project reveal" data-category="app">
+            <div class="project-visual v5"><span class="visual-index">PROJECT / 05</span><span class="visual-word">TRACK.</span></div>
+            <div class="project-info"><div class="project-meta"><span>APP CONCEPT</span><span>2026</span></div><h3>Track — Daily Focus</h3><p>تجربة تساعد على تنظيم المهام ومتابعة التقدم اليومي.</p><div class="project-link"><span>عرض المشروع</span><span>↗</span></div></div>
+          </article>
+          <article class="project reveal" data-category="identity">
+            <div class="project-visual v6"><span class="visual-index">PROJECT / 06</span><span class="visual-word">STILL.</span></div>
+            <div class="project-info"><div class="project-meta"><span>ART DIRECTION</span><span>2026</span></div><h3>Still — Art Direction</h3><p>اتجاه فني يوازن بين المساحات الفارغة والتفاصيل الدقيقة.</p><div class="project-link"><span>عرض المشروع</span><span>↗</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-top reveal"><div><div class="section-label">02 / THE STUDIO</div><h2>عن Critical Works</h2></div></div>
+        <div class="about-layout">
+          <div class="about-copy reveal">
+            <h3>التفاصيل تصنع الفرق.</h3>
+            <p>Critical Works مساحة إبداعية لعرض الأعمال الرقمية والمشاريع. نعتمد أسلوباً بصرياً بسيطاً بألوان محايدة، ونركز على وضوح الفكرة وجودة التنفيذ. يمكنك تعديل هذا النص ليعبر عنك أو عن فريقك.</p>
+          </div>
+          <div class="about-panel reveal">
+            <div class="about-line"><span>التخصص</span><strong>Digital / Creative</strong></div>
+            <div class="about-line"><span>الأسلوب</span><strong>Minimal · Monochrome</strong></div>
+            <div class="about-line"><span>التركيز</span><strong>Design & Development</strong></div>
+            <div class="about-line"><span>الحالة</span><strong>متاح لمشاريع جديدة</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="section-label">03 / GET IN TOUCH</div>
+          <h2>لديك مشروع في ذهنك؟</h2>
+          <p>خلّينا نحول فكرتك إلى عمل رقمي مميز.</p>
+          <a class="button primary" href="mailto:hello@example.com">تواصل معنا ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="logo">CRITICAL<span>.</span>WORKS</span>
+      <span>© <span id="year"></span> Critical Works. All rights reserved.</span>
+      <span>BUILT WITH INTENTION.</span>
+    </div>
+  </footer>
+
+  <script>
+    // قائمة الموبايل
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    // فلترة الأعمال
+    const filterButtons = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      filterButtons.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const category = button.dataset.filter;
+      projects.forEach(project => {
+        project.hidden = !(category === 'all' || project.dataset.category === category);
+      });
+    }));
+
+    // تأثير الظهور عند التمرير
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
